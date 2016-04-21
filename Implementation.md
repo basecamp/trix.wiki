@@ -19,6 +19,10 @@ _This is a work in progress and will evolve as I (@jeffreyguenther) spelunk the 
 * <kbd>tab</kbd> - increase indent level
 * <kbd>shift</kbd> - <kbd>tab</kbd> - decrease indent level
 
+**Selection**
+* <kbd>shift</kbd> - <kbd>right</kbd> -expand selection right
+* <kbd>shift</kbd> - <kbd>left</kbd> - expand selection left
+
 # Event Handling
 
 Events flow from `InputController` to `EditorController`.
