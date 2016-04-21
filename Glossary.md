@@ -1,5 +1,3 @@
-### Glossary
-
 * **Piece:** Bundles a string together with a set of character-level formatting attributes that apply to the entire string. (The string can optionally represent an attachment.)
 
 * **Attachment:** Holds the URL, content type, and original dimensions of an inline attachment. A Piece with an attachment has a single Unicode object replacement character as its string value.
