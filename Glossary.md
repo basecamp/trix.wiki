@@ -1,4 +1,4 @@
-_Some of these terms are out of date with respect to master, but they are still useful for understanding the implementation. If you know the most recent definition of the terms, please update._
+_Some of these terms might be out of date with respect to master as they were pulled from the paragraphs branch, but they are still useful for understanding the implementation. If you know the most recent definition of the terms, please update._
 
 * **Piece:** Bundles a string together with a set of character-level formatting attributes that apply to the entire string. (The string can optionally represent an attachment.)
 
