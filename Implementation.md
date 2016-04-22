@@ -8,20 +8,20 @@ _This is a work in progress and will evolve as I (@jeffreyguenther) spelunk the 
 **Delete**
 * <kbd>backspace</kbd> - deletes backward
 * <kbd>delete</kbd> - deletes forward
-* <kbd>control</kbd> - <kbd>d</kbd> - deletes forward
-* <kbd>control</kbd> - <kbd>h</kbd> - deletes backward
+* <kbd>control</kbd> + <kbd>d</kbd> - deletes forward
+* <kbd>control</kbd> + <kbd>h</kbd> - deletes backward
 
 **Line Breaks**
-* <kbd>control</kbd> - <kbd>o</kbd> - inserts line break
+* <kbd>control</kbd> + <kbd>o</kbd> - inserts line break
 * <kbd>return</kbd> - insert line break
 
 **Modify Indent**
 * <kbd>tab</kbd> - increase indent level
-* <kbd>&#x21E7; shift</kbd> - <kbd>tab</kbd> - decrease indent level
+* <kbd>&#x21E7; shift</kbd> + <kbd>tab</kbd> - decrease indent level
 
 **Selection**
-* <kbd>&#x21E7; shift</kbd> - <kbd>right</kbd> -expand selection right
-* <kbd>&#x21E7; shift</kbd> - <kbd>left</kbd> - expand selection left
+* <kbd>&#x21E7; shift</kbd> + <kbd>right</kbd> -expand selection right
+* <kbd>&#x21E7; shift</kbd> + <kbd>left</kbd> - expand selection left
 
 # Event Handling
 
