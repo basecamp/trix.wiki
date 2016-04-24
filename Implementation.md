@@ -23,6 +23,12 @@ _This is a work in progress and will evolve as I (@jeffreyguenther) spelunk the 
 * <kbd>&#x21E7; shift</kbd> + <kbd>right</kbd> -expand selection right
 * <kbd>&#x21E7; shift</kbd> + <kbd>left</kbd> - expand selection left
 
+# Execution Flow
+
+When the trix.js code is included on your site and you add a `<trix-editor>` element to your HTML, the element will be automatically initialized. This is done by running `registerElement` in `elements/trix_editor_element.coffee`. The element is initially styled using the default CSS provide by the element registration. Creating the element creates an instance of the `EditorController`, which takes care of initializing the editor and hooking up its event listeners.
+
+After the element is instantiated, the element listens for keyboard and mouse events. As the events stream in, the `InputController` handles them and delegates back to the `EditorController` as needed.
+
 # Event Handling
 
 Events are handled with a combination of code run in `InputController` and `EditorController`. In some cases, `InputController` delegates back to `EditorController`. `EditorController` acts as a delegate for the `SelectionManager`, `Composition`, `InputController`, `AttachmentManager`, and `ToolbarController`. If `delegate?.method` is called, chances are you will find the implementation in `EditorController`.
