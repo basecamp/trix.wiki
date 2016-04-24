@@ -97,9 +97,7 @@ The initiates a chain of method calls that result in calling `render` in the `Co
     @delegate?.compositionControllerDidRender?()
 ```
 
-To render the `DocumentView`, the internal representation of the document is converted into DOM elements. These elements are created recursively rendering the `DocumentView` and child views. Each child view calls `createNodes` and the result is a tree of DOM elements that are appended to DOM.
-
-Finally, the editor element is notified of the render
+To render the `DocumentView`, the internal representation of the document is converted into DOM elements. These elements are created recursively by rendering the `DocumentView` and child views.
 
 # Event Handling
 
