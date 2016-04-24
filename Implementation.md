@@ -25,7 +25,7 @@ _This is a work in progress and will evolve as I (@jeffreyguenther) spelunk the 
 
 # Event Handling
 
-Events flow from `InputController` to `EditorController`.
+Events are handled with a combination of code run in `InputController` and `EditorController`. In some cases, `InputController` delegates back to `EditorController`. `EditorController` acts as a delegate for the `SelectionManager`, `Composition`, `InputController`, `AttachmentManager`, and `ToolbarController`. If `delegate?.method` is called, chances are you will find the implementation in `EditorController`.
 
 # Views
 
