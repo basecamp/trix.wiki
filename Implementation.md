@@ -27,9 +27,9 @@ _This is a work in progress and will evolve as I (@jrguenther) spelunk the code 
 
 When the trix.js code is included on your site and you add a `<trix-editor>` element to your HTML, the element will be automatically initialized. This is done by running `registerElement` in `elements/trix_editor_element.coffee`. The element is initially styled using the default CSS provide by the element registration. Creating the element creates an instance of the `EditorController`, which takes care of initializing the editor and hooking up its event listeners.
 
-After the element is instantiated, the element listens for keyboard and mouse events. As the events stream in, the `InputController` handles them and delegates back to the `EditorController` as needed. To make this tour less abstract, let's take the example of typing the character "A" into the editor.
+After the element is instantiated, the element listens for keyboard and mouse events. As the events stream in, the `InputController` handles them and delegates back to the `EditorController` as needed. To make this tour less abstract, let's examine what happens when the character "A" is typed in the editor.
 
-In the constructor of the `InputController`, event handlers are created for each event in the defined in `@events`.
+In the constructor of the `InputController`, event handlers are created for each event defined in `@events` (a giant object definition at the bottom of the class definition containing callbacks for each event type).
 
 ``` coffeescript
 # Create event handlers for all input events
@@ -37,7 +37,7 @@ In the constructor of the `InputController`, event handlers are created for each
       handleEvent eventName, onElement: @element, withCallback: @handlerFor(eventName), inPhase: "capturing"
 ```
 
-`@handlerFor` is called for each event in `@events` (a giant object definition at the bottom of the definition). In `@handlerFor` `@handleInput` is called:
+`@handlerFor` is called for each event in `@events`. In `@handlerFor` `@handleInput` is called:
 
 ``` coffeescript
   handlerFor: (eventName) ->
@@ -50,14 +50,14 @@ In the constructor of the `InputController`, event handlers are created for each
 
 This is where the magic :fireworks: happens. The keypress event is handled and "A" is added to the current document instance.
 
-`keypress:`
+In the entry for `keypress`, we find:
 ``` coffeescript
 ...
 
 if character?
-    @delegate?.inputControllerWillPerformTyping()
-    @responder?.insertString(character)
-    @setInputSummary(textAdded: character, didDelete: @selectionIsExpanded())
+  @delegate?.inputControllerWillPerformTyping()
+  @responder?.insertString(character)
+  @setInputSummary(textAdded: character, didDelete: @selectionIsExpanded())
 ...
 ```
 
@@ -83,7 +83,7 @@ inputControllerDidHandleInput: ->
       @render()
 ```
 
-The initiates a chain of method calls that result in calling `render` in the `CompositionController`, which is handled efficiently by either rendering the `DocumentView` from scratch or by syncing the changes (We'll leave a description of sync for later).
+This initiates a chain of method calls that result in calling `render` in the `CompositionController`, which is handled efficiently by either rendering the `DocumentView` from scratch or by syncing the changes (We'll leave a description of sync for later).
 
 ``` coffeescript
   render: ->
@@ -101,7 +101,7 @@ To render the `DocumentView`, the internal representation of the document is con
 
 # Event Handling
 
-The implementation makes heavy use of the delegate pattern.
+The implementation makes **heavy** use of the [delegation pattern](http://best-practice-software-engineering.ifs.tuwien.ac.at/patterns/delegation.html).
 
 Events are handled with a combination of code run in `InputController` and `EditorController`. In some cases, `InputController` delegates back to `EditorController`. `EditorController` acts as a delegate for the `SelectionManager`, `Composition`, `InputController`, `AttachmentManager`, and `ToolbarController`. If `delegate?.method` is called, chances are you will find the implementation in `EditorController`.
 
