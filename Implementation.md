@@ -89,7 +89,7 @@ The initiates a chain of method calls that result in calling `render` in the `Co
   render: ->
     unless @revision is @composition.revision
       @documentView.setDocument(@composition.document)
-     @documentView.render() # RENDER the view
+      @documentView.render() # RENDER the view
       @revision = @composition.revision
 
     ....
@@ -97,7 +97,9 @@ The initiates a chain of method calls that result in calling `render` in the `Co
     @delegate?.compositionControllerDidRender?()
 ```
 
-To render the `DocumentView`, the internal representation of the document is converted into DOM elements. These elements are created recursively rendering the `DocumentView` and it's children.
+To render the `DocumentView`, the internal representation of the document is converted into DOM elements. These elements are created recursively rendering the `DocumentView` and child views. Each child view calls `createNodes` and the result is a tree of DOM elements that are appended to DOM.
+
+Finally, the editor element is notified of the render
 
 # Event Handling
 
