@@ -1,4 +1,4 @@
-_This is a work in progress and will evolve as I (@jeffreyguenther) spelunk the code base. If others want to join in the effort, you are most welcome._
+_This is a work in progress and will evolve as I (@jrguenther) spelunk the code base. If others want to join in the effort, you are most welcome._
 
 # Keyboard Shortcuts
 **Navigation**
