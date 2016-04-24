@@ -48,7 +48,20 @@ In the constructor of the `InputController`, event handlers are created for each
           @events[eventName].call(this, event)
 ```
 
-This is where the magic :fireworks: happens. If the event is handled without error, `EditorController` is notified that the `InputController` has handled the event by calling `@delegate?.inputControllerDidHandleInput()`
+This is where the magic :fireworks: happens. The keypress event is handled and "A" is added to the current document instance.
+
+`keypress:`
+``` coffeescript
+...
+
+if character?
+    @delegate?.inputControllerWillPerformTyping()
+    @responder?.insertString(character)
+    @setInputSummary(textAdded: character, didDelete: @selectionIsExpanded())
+...
+```
+
+If the event is handled without error, `EditorController` is notified that the `InputController` has handled the event by calling `@delegate?.inputControllerDidHandleInput()`
 
 ``` coffeescript
 handleInput: (callback) ->
@@ -69,6 +82,22 @@ inputControllerDidHandleInput: ->
       @requestedRender = false
       @render()
 ```
+
+The initiates a chain of method calls that result in calling `render` in the `CompositionController`, which is handled efficiently by either rendering the `DocumentView` from scratch or by syncing the changes (We'll leave a description of sync for later).
+
+``` coffeescript
+  render: ->
+    unless @revision is @composition.revision
+      @documentView.setDocument(@composition.document)
+     @documentView.render() # RENDER the view
+      @revision = @composition.revision
+
+    ....
+
+    @delegate?.compositionControllerDidRender?()
+```
+
+To render the `DocumentView`, the internal representation of the document is converted into DOM elements. These elements are created recursively rendering the `DocumentView` and it's children.
 
 # Event Handling
 
