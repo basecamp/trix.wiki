@@ -27,7 +27,48 @@ _This is a work in progress and will evolve as I (@jrguenther) spelunk the code 
 
 When the trix.js code is included on your site and you add a `<trix-editor>` element to your HTML, the element will be automatically initialized. This is done by running `registerElement` in `elements/trix_editor_element.coffee`. The element is initially styled using the default CSS provide by the element registration. Creating the element creates an instance of the `EditorController`, which takes care of initializing the editor and hooking up its event listeners.
 
-After the element is instantiated, the element listens for keyboard and mouse events. As the events stream in, the `InputController` handles them and delegates back to the `EditorController` as needed.
+After the element is instantiated, the element listens for keyboard and mouse events. As the events stream in, the `InputController` handles them and delegates back to the `EditorController` as needed. To make this tour less abstract, let's take the example of typing the character "A" into the editor.
+
+In the constructor of the `InputController`, event handlers are created for each event in the defined in `@events`.
+
+``` coffeescript
+# Create event handlers for all input events
+    for eventName of @events
+      handleEvent eventName, onElement: @element, withCallback: @handlerFor(eventName), inPhase: "capturing"
+```
+
+`@handlerFor` is called for each event in `@events` (a giant object definition at the bottom of the definition). In `@handlerFor` `@handleInput` is called:
+
+``` coffeescript
+  handlerFor: (eventName) ->
+    (event) =>
+      @handleInput ->
+        unless innerElementIsActive(@element)
+          @eventName = eventName
+          @events[eventName].call(this, event)
+```
+
+This is where the magic :fireworks: happens. If the event is handled without error, `EditorController` is notified that the `InputController` has handled the event by calling `@delegate?.inputControllerDidHandleInput()`
+
+``` coffeescript
+handleInput: (callback) ->
+    try
+      @delegate?.inputControllerWillHandleInput()
+      callback.call(this)
+    finally
+      @delegate?.inputControllerDidHandleInput()
+```
+`inputControllerDidHandleInput` requests the element be rendered.
+
+In `EditorController`:
+
+``` coffeescript
+inputControllerDidHandleInput: ->
+    @handlingInput = false
+    if @requestedRender
+      @requestedRender = false
+      @render()
+```
 
 # Event Handling
 
