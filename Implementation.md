@@ -31,6 +31,8 @@ After the element is instantiated, the element listens for keyboard and mouse ev
 
 # Event Handling
 
+The implementation makes heavy use of the delegate pattern.
+
 Events are handled with a combination of code run in `InputController` and `EditorController`. In some cases, `InputController` delegates back to `EditorController`. `EditorController` acts as a delegate for the `SelectionManager`, `Composition`, `InputController`, `AttachmentManager`, and `ToolbarController`. If `delegate?.method` is called, chances are you will find the implementation in `EditorController`.
 
 # Views
