@@ -24,6 +24,8 @@ _Some of these terms might be out of date with respect to master as they were pu
 
 * **AttachmentManager:** Manages a set of Attachment objects. Asks its delegate for permission to store attachments, and notifies its delegate when attachments are added to or removed from the set. Provides the delegate with an interface for updating attachment attributes.
 
+* **SelectionChangeObserver** Observes the document for changes to the selection and notifies the registered SelectionManagers
+
 * **SelectionManager:** Manages mapping the DOM selection to a LocationRange and vice versa by inspecting special DOM attributes on elements rendered by the view. Notifies its delegate when the DOM selection changes.
 
 * **UndoManager:** Manages a stack of previous states of a Composition, and provides methods for querying, saving, and restoring those states.
