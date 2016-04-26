@@ -105,7 +105,7 @@ The implementation makes **heavy** use of the [delegation pattern](http://best-p
 
 Events are handled with a combination of code run in `InputController` and `EditorController`. In some cases, `InputController` delegates back to `EditorController`. `EditorController` acts as a delegate for the `SelectionManager`, `Composition`, `InputController`, `AttachmentManager`, and `ToolbarController`. If `delegate?.method` is called, chances are you will find the implementation in `EditorController`.
 
-# Views
+# Rendering
 
 `Trix.ObjectView`
 Provides base rendering methods
