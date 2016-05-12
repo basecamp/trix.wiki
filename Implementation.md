@@ -126,3 +126,4 @@ Each of the subclasses is responsible for creating the `HTMLElement`s needed to 
 
 * `data-trix-attribute`
 * `data-trix-action`
+* `data-trix-method`
