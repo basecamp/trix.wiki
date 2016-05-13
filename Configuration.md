@@ -42,4 +42,5 @@ document.addEventListener("trix-action-invoke", function(event) {
     if(event.actionName === "x-log"){
         console.log("Log called");  
     }
+}
 ```
