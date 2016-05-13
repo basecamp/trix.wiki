@@ -8,8 +8,7 @@ With `data-trix-attribute="<attribute name>"`, you can add an attribute to the c
 For example, to apply bold styling to the selected text the button is:
 
 ``` html
-<button type="button" class="bold" data-trix-attribute="bold" 
-data-trix-key="b" title="#{lang.bold}">#{lang.bold}</button>
+<button type="button" class="bold" data-trix-attribute="bold" data-trix-key="b" </button>
 ```
 
 Trix will determine that a range of text is selected and will apply the formatting defined in `Trix.config.textAttributes` (found in text_attributes.coffee).
