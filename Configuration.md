@@ -30,3 +30,6 @@ Clicking the quote button toggles whether the block should be rendered with `<bl
 ```
 
 **Invoke External Action**
+If you want to add a button to the toolbar and have it invoke an external action, you can prefix your action name with `x-`. For example, if I want to print a log statement any time my new button is clicked, I would set by button's data attribute to be `data-trix-action="x-log"`
+
+Then I would need to 
