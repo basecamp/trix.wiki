@@ -34,7 +34,7 @@ If you want to add a button to the toolbar and have it invoke an external action
 
 To respond to the action, I add an event listener
 
-```
+```javascript
 document.addEventListener("trix-action-invoke", function(event) {
     if(event.actionName === "x-log"){
         console.log("Log called");  
