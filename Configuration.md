@@ -1,5 +1,11 @@
 ## Toolbar
 
+To add a new button without modifying Trix, you could do something like:
+
+buttonHTML = "<button type=\"button\" class=\"heading\" data-attribute=\"heading\" title=\"Heading\">Heading</button>";
+groupElement = Trix.config.toolbar.content.querySelector(".block_tools");
+groupElement.insertAdjacentHTML("beforeend", buttonHTML);
+
 Trix uses data attributes to determine how to respond to a toolbar button click.
 
 **Toggle Attribute**
