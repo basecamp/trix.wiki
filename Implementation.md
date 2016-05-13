@@ -121,9 +121,3 @@ Each of the subclasses is responsible for creating the `HTMLElement`s needed to 
    * `Trix.BlockView`
    * `Trix.AttachmentView`
        * `Trix.PreviewableAttachmentView`
-
-# Toolbar Attributes
-
-* `data-trix-attribute`
-* `data-trix-action`
-* `data-trix-method`
