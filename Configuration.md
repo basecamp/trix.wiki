@@ -18,8 +18,7 @@ Trix will determine that a range of text is selected and will apply the formatti
 If the attribute is defined in `Trix.config.blockAttributes`, Trix will apply the attribute to the current block of text.
 
 ``` html
-<button type="button" class="quote" data-trix-attribute="quote" 
-title="#{lang.quote}">#{lang.quote}</button>
+<button type="button" class="quote" data-trix-attribute="quote"</button>
 ```
 
 Clicking the quote button toggles whether the block should be rendered with `<blockquote>`.
@@ -35,10 +34,8 @@ Internal actions are defined in editor_controller.coffee and consist of:
 * decreaseBlockLevel
 
 ``` html
-<button type="button" class="block-level decrease" data-trix-action="decreaseBlockLevel" 
-title="#{lang.outdent}">#{lang.outdent}</button>
+<button type="button" class="block-level decrease" data-trix-action="decreaseBlockLevel"</button>
 ```
-
 
 **Invoke External Action**
 
