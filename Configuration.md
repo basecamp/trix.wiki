@@ -45,7 +45,10 @@ title="#{lang.outdent}">#{lang.outdent}</button>
 
 If you want to add a button to the toolbar and have it invoke an external action, you can prefix your action name with `x-`. For example, if I want to print a log statement any time my new button is clicked, I would set by button's data attribute to be `data-trix-action="x-log"`
 
-To respond to the action, I add an event listener
+``` html
+<button type="button" data-trix-action="x-log"</button>
+```
+To respond to the action, I listen for `trix-action-invoke`. The event object has a property named `actionName` you can use to detect which external action was invoked.
 
 ```javascript
 document.addEventListener("trix-action-invoke", function(event) {
