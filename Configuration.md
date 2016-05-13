@@ -1,0 +1,32 @@
+## Toolbar
+
+Trix uses data attributes to determine how to respond to a toolbar button click.
+
+**Toggle Attribute**
+
+With `data-trix-attribute="<attribute name>"`, you can add an attribute to the current selection.
+For example, to apply bold styling to the selected text the button is:
+
+``` html
+<button type="button" class="bold" data-trix-attribute="bold" data-trix-key="b" title="#{lang.bold}">#{lang.bold}</button>
+```
+
+Trix will determine that a range of text is selected and will apply the formatting defined in `Trix.config.textAttributes` (found in text_attributes.coffee).
+
+`data-trix-key="b"` tells Trix that this attribute should be applied when you use <kbd>meta</kbd>+<kbd>b</kdb>
+
+If the attribute is defined in `Trix.config.blockAttributes`, Trix will apply the attribute to the current block of text.
+
+``` html
+<button type="button" class="quote" data-trix-attribute="quote" title="#{lang.quote}">#{lang.quote}</button>
+```
+
+Clicking the quote button toggles whether the block should be rendered with `<blockquote>`.
+
+**Invoke Action**
+
+``` html
+<button type="button" class="block-level decrease" data-trix-action="decreaseBlockLevel" title="#{lang.outdent}">#{lang.outdent}</button>
+```
+
+**Invoke External Action**
