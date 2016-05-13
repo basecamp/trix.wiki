@@ -27,12 +27,22 @@ Clicking the quote button toggles whether the block should be rendered with `<bl
 
 **Invoke Action**
 
+Internal actions are defined in editor_controller.coffee and consist of:
+
+* undo
+* redo
+* link
+* increaseBlockLevel
+* decreaseBlockLevel
+
 ``` html
 <button type="button" class="block-level decrease" data-trix-action="decreaseBlockLevel" 
 title="#{lang.outdent}">#{lang.outdent}</button>
 ```
 
+
 **Invoke External Action**
+
 If you want to add a button to the toolbar and have it invoke an external action, you can prefix your action name with `x-`. For example, if I want to print a log statement any time my new button is clicked, I would set by button's data attribute to be `data-trix-action="x-log"`
 
 To respond to the action, I add an event listener
