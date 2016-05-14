@@ -1,5 +1,15 @@
 ## Toolbar
 
+Trix automatically will create a toolbar for you and attach it right before the `<trix-editor>` node. If you'd like to place the toolbar in a differet place you can use the `toolbar` attribute:
+
+```
+<main>
+  <trix-toolbar id="my_toolbar"></trix-toolbar>
+  <div class="more-stuff-inbetween"></div>
+  <trix-editor toolbar="my_toolbar" input="my_input"></trix-editor>
+</main>
+```
+
 To add a new button without modifying Trix, you could do something like:
 
 ``` javascript
