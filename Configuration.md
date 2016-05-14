@@ -1,6 +1,6 @@
 ## Toolbar
 
-Trix automatically will create a toolbar for you and attach it right before the `<trix-editor>` node. If you'd like to place the toolbar in a differet place you can use the `toolbar` attribute:
+Trix automatically will create a toolbar for you and attach it right before the `<trix-editor>` element. If you'd like to place the toolbar in a different place you can use the `toolbar` attribute:
 
 ```
 <main>
