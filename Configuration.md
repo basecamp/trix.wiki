@@ -26,7 +26,7 @@ With `data-trix-attribute="<attribute name>"`, you can add an attribute to the c
 For example, to apply bold styling to the selected text the button is:
 
 ``` html
-<button type="button" class="bold" data-trix-attribute="bold" data-trix-key="b" </button>
+<button type="button" class="bold" data-trix-attribute="bold" data-trix-key="b"></button>
 ```
 
 Trix will determine that a range of text is selected and will apply the formatting defined in `Trix.config.textAttributes` (found in text_attributes.coffee).
@@ -36,7 +36,7 @@ Trix will determine that a range of text is selected and will apply the formatti
 If the attribute is defined in `Trix.config.blockAttributes`, Trix will apply the attribute to the current block of text.
 
 ``` html
-<button type="button" class="quote" data-trix-attribute="quote"</button>
+<button type="button" class="quote" data-trix-attribute="quote"></button>
 ```
 
 Clicking the quote button toggles whether the block should be rendered with `<blockquote>`.
@@ -52,7 +52,7 @@ Internal actions are defined in editor_controller.coffee and consist of:
 * decreaseBlockLevel
 
 ``` html
-<button type="button" class="block-level decrease" data-trix-action="decreaseBlockLevel"</button>
+<button type="button" class="block-level decrease" data-trix-action="decreaseBlockLevel"></button>
 ```
 
 **Invoke External Action**
@@ -60,7 +60,7 @@ Internal actions are defined in editor_controller.coffee and consist of:
 If you want to add a button to the toolbar and have it invoke an external action, you can prefix your action name with `x-`. For example, if I want to print a log statement any time my new button is clicked, I would set by button's data attribute to be `data-trix-action="x-log"`
 
 ``` html
-<button type="button" data-trix-action="x-log"</button>
+<button type="button" data-trix-action="x-log"></button>
 ```
 To respond to the action, I listen for `trix-action-invoke`. The event object has a property named `actionName` you can use to detect which external action was invoked.
 
