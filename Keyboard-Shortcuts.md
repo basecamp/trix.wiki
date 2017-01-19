@@ -1,5 +1,3 @@
-# Keyboard Shortcuts
-
 **Navigation**
 
 * <kbd>left</kbd> - move cursor one character to left
