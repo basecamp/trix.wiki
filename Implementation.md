@@ -1,8 +1,29 @@
-> Note: This is a work in progress, but you are encouraged to make changes to
-> this document if you discover anything new about Trix.
+> Note: This document is maintained by end users of Trix like you. This is a
+> work in progress but you are encouraged to make changes to this document if
+> you discover anything new about Trix.
 >
-> Since this document is so long, it's recommended you edit it in an editor than
-> on GitHub. Lines are wrapped to 80 characters in length.
+> Since this document is so long, it's easiest if you edit it in a text editor
+> rather than on GitHub. Lines are wrapped to 80 characters in length.
+
+## File/Object Structure
+
+The code in Trix may seem daunting at first, but it is actually fairly well
+organized.
+
+Within `src/trix`, the three folders that you will want to focus on are
+`controllers`, `models`, and `views`.
+
+In the section below we'll make references to Trix's *object graph*. The
+codebase has a lot of classes, but there is an inherent hierarchy present based
+on which objects have access to other objects:
+
+![Trix object graph](https://www.dropbox.com/s/cvqa7n0rtro4rdi/trix-object-graph.png?dl=0)
+
+Not included in this graph are the views. We'll talk more about this in
+[Rendering](#rendering), but know for now that DocumentView is the main object
+here and it may contain one or more child views, which are instances of some of
+the other classes present in the `views/` directory, and all of them inherit
+from ObjectView.
 
 # Execution Flow
 
@@ -201,7 +222,7 @@ And that's it. After all of this, the letter "A" is finally drawn to the screen.
 So what happens in `render`? A lot of things. But we'll get to that in
 [Rendering][#rendering].
 
-# Event Handling
+## Event Handling
 
 As mentioned above, the implementation makes **heavy** use of the [delegation
 pattern][].
@@ -213,7 +234,7 @@ Events are handled with a combination of code run in `InputController` and
 `ToolbarController`. If `delegate?.method` is called, chances are you will find
 the implementation in `EditorController`.
 
-# Rendering
+## Rendering
 
 `EditorController#render` initiates a chain of method calls that result in
 calling `render` in the `CompositionController`, which is handled efficiently by
