@@ -1,5 +1,8 @@
-_This is a work in progress and will evolve as I (@jrguenther) spelunk the code
-base. If others want to join in the effort, you are most welcome._
+> Note: This is a work in progress, but you are encouraged to make changes to
+> this document if you discover anything new about Trix.
+>
+> Since this document is so long, it's recommended you edit it in an editor than
+> on GitHub. Lines are wrapped to 80 characters in length.
 
 # Execution Flow
 
