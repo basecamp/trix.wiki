@@ -17,7 +17,7 @@ In the section below we'll make references to Trix's *object graph*. The
 codebase has a lot of classes, but there is an inherent hierarchy present based
 on which objects have access to other objects:
 
-![Trix object graph](https://dl.dropboxusercontent.com/u/213531/trix-object-graph.png)
+![Trix object graph](https://cloud.githubusercontent.com/assets/5355/26305396/1bd175d6-3ebd-11e7-882d-65da58e1b4a0.png)
 
 Not included in this graph are the views. We'll talk more about this in
 [Rendering](#rendering), but know for now that DocumentView is the main object
