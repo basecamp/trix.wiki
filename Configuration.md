@@ -10,15 +10,7 @@ Trix automatically will create a toolbar for you and attach it right before the 
 </main>
 ```
 
-To add a new button without modifying Trix, you could do something like:
-
-``` javascript
-buttonHTML = "<button type=\"button\" class=\"heading\" data-trix-attribute=\"heading\" title=\"Heading\">Heading</button>";
-groupElement = Trix.config.toolbar.content.querySelector(".block_tools");
-groupElement.insertAdjacentHTML("beforeend", buttonHTML);
-```
-
-Trix uses data attributes to determine how to respond to a toolbar button click.
+To change the toolbar without modifying Trix, you can overwrite the Trix.config.toolbar.getDefaultHTML() function. The default toolbar HTML is in toolbar.coffee. Trix uses data attributes to determine how to respond to a toolbar button click.
 
 **Toggle Attribute**
 
