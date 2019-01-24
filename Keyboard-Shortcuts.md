@@ -24,3 +24,9 @@
 
 * <kbd>&#x21E7; shift</kbd> + <kbd>right</kbd> - expand selection right
 * <kbd>&#x21E7; shift</kbd> + <kbd>left</kbd> - expand selection left
+
+**Formatting**
+
+* <kbd>⌘</kbd>/<kbd>control</kbd> + <kbd>b</kbd> - Bold selected text
+* <kbd>⌘</kbd>/<kbd>control</kbd> + <kbd>i</kbd> - Italicize selected text
+* <kbd>⌘</kbd>/<kbd>control</kbd> + <kbd>k</kbd> - Make selected text into a link
