@@ -2,7 +2,7 @@
 
 Trix automatically will create a toolbar for you and attach it right before the `<trix-editor>` element. If you'd like to place the toolbar in a different place you can use the `toolbar` attribute:
 
-```
+```html
 <main>
   <trix-toolbar id="my_toolbar"></trix-toolbar>
   <div class="more-stuff-inbetween"></div>
