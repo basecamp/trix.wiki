@@ -35,7 +35,7 @@ Clicking the quote button toggles whether the block should be rendered with `<bl
 
 **Invoke Action**
 
-Internal actions are defined in editor_controller.coffee and consist of:
+Internal actions are defined in `editor_controller.coffee` and consist of:
 
 * undo
 * redo
