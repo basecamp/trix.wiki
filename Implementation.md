@@ -220,7 +220,7 @@ inputControllerDidHandleInput: ->
 And that's it. After all of this, the letter "A" is finally drawn to the screen.
 
 So what happens in `render`? A lot of things. But we'll get to that in
-[Rendering][#rendering].
+[Rendering](#rendering).
 
 ## Event Handling
 
@@ -238,8 +238,8 @@ the implementation in `EditorController`.
 
 `EditorController#render` initiates a chain of method calls that result in
 calling `render` in the `CompositionController`, which is handled efficiently by
-either rendering the `DocumentView` from scratch or by syncing the changes
-(We'll leave a description of sync for later).
+either rendering the `DocumentView` from scratch or by syncing the changes.
+(We'll leave a description of sync for later.)
 
 ``` coffeescript
 render: ->
