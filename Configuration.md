@@ -10,7 +10,7 @@ Trix automatically will create a toolbar for you and attach it right before the 
 </main>
 ```
 
-To change the toolbar without modifying Trix, you can overwrite the Trix.config.toolbar.getDefaultHTML() function. The default toolbar HTML is in toolbar.coffee. Trix uses data attributes to determine how to respond to a toolbar button click.
+To change the toolbar without modifying Trix, you can overwrite the `Trix.config.toolbar.getDefaultHTML()` function. The default toolbar HTML is in toolbar.coffee. Trix uses data attributes to determine how to respond to a toolbar button click.
 
 **Toggle Attribute**
 
