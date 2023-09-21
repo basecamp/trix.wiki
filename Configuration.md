@@ -10,7 +10,7 @@ Trix automatically will create a toolbar for you and attach it right before the 
 </main>
 ```
 
-To change the toolbar without modifying Trix, you can overwrite the `Trix.config.toolbar.getDefaultHTML()` function. The default toolbar HTML is in toolbar.coffee. Trix uses data attributes to determine how to respond to a toolbar button click.
+To change the toolbar without modifying Trix, you can overwrite the `Trix.config.toolbar.getDefaultHTML()` function. The default toolbar HTML is in `config/toolbar.js`. Trix uses data attributes to determine how to respond to a toolbar button click.
 
 **Toggle Attribute**
 
@@ -21,7 +21,7 @@ For example, to apply bold styling to the selected text the button is:
 <button type="button" class="bold" data-trix-attribute="bold" data-trix-key="b"></button>
 ```
 
-Trix will determine that a range of text is selected and will apply the formatting defined in `Trix.config.textAttributes` (found in text_attributes.coffee).
+Trix will determine that a range of text is selected and will apply the formatting defined in `Trix.config.textAttributes` (found in `config/text_attributes.js`).
 
 `data-trix-key="b"` tells Trix that this attribute should be applied when you use <kbd>meta</kbd>+<kbd>b</kdb>
 
@@ -35,7 +35,7 @@ Clicking the quote button toggles whether the block should be rendered with `<bl
 
 **Invoke Action**
 
-Internal actions are defined in `editor_controller.coffee` and consist of:
+Internal actions are defined in `controllers/editor_controller.js` and consist of:
 
 * undo
 * redo
